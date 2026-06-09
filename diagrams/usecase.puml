@@ -1,0 +1,24 @@
+@startuml
+title Use case — online store
+
+left to right direction
+
+actor Customer
+actor Admin
+
+rectangle "Online Store" {
+  usecase "Browse catalog" as UC1
+  usecase "Add to cart" as UC2
+  usecase "Checkout" as UC3
+  usecase "Manage products" as UC4
+  usecase "View reports" as UC5
+}
+
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Admin --> UC4
+Admin --> UC5
+
+UC3 ..> UC2 : <<include>>
+@enduml

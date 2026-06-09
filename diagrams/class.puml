@@ -1,0 +1,32 @@
+@startuml
+title Class — simple order domain
+
+class Customer {
+  +id : int
+  +name : string
+  +email : string
+  +placeOrder() : Order
+}
+
+class Order {
+  +id : int
+  +createdAt : Date
+  +total() : decimal
+}
+
+class OrderLine {
+  +quantity : int
+  +unitPrice : decimal
+  +subtotal() : decimal
+}
+
+class Product {
+  +sku : string
+  +name : string
+  +price : decimal
+}
+
+Customer "1" --> "*" Order : places
+Order "1" *-- "*" OrderLine : contains
+OrderLine "*" --> "1" Product : references
+@enduml

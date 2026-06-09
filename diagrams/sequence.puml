@@ -1,0 +1,20 @@
+@startuml
+title Sequence — user login
+
+actor User
+participant "Web App" as App
+participant "Auth Service" as Auth
+database "User DB" as DB
+
+User -> App : submit credentials
+App -> Auth : POST /login
+Auth -> DB : lookup user
+DB --> Auth : user record
+alt valid password
+    Auth --> App : 200 + token
+    App --> User : redirect to dashboard
+else invalid password
+    Auth --> App : 401 Unauthorized
+    App --> User : show error
+end
+@enduml

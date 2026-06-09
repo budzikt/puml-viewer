@@ -1,0 +1,21 @@
+@startuml
+title Activity — checkout flow
+
+start
+:Add items to cart;
+:Proceed to checkout;
+if (Logged in?) then (yes)
+else (no)
+  :Prompt login / register;
+endif
+:Enter shipping details;
+:Select payment method;
+if (Payment authorized?) then (yes)
+  :Create order;
+  :Send confirmation email;
+  stop
+else (no)
+  :Show payment error;
+  stop
+endif
+@enduml

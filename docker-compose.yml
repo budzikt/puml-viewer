@@ -1,0 +1,19 @@
+services:
+  plantuml-live:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      # mount the whole folder - all *.puml files inside are served, scanned live
+      - ./diagrams:/diagrams:ro
+    environment:
+      - DIAGRAMS_DIR=/diagrams
+      - PORT=8080
+    # `docker compose watch` reacts to source changes automatically:
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./server.js
+          target: /opt/server.js
+        - action: rebuild
+          path: ./Dockerfile
